@@ -11,7 +11,10 @@
     <a href="/auth/sign-up">signup</a>
     <% if (messages) {%>
         <% for(let i = 0; i < messages.length; i++) {%>
-            <p><%= messages[i].message %></p>
+            <% if(locals.user.is_member) {%>
+                <p>Author: <%= locals.user.fname %> <%= locals.user.lname %></p>
+            <% } %>
+                <p>Title: <%= messages[i].title %> Msg: <%= messages[i].message %></p>
         <% } %>
     <% } %>
 
