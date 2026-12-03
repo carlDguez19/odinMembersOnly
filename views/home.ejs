@@ -7,12 +7,16 @@
 </head>
 <body>
     <h1>Hello members and non members</h1>
-    <a href="/auth/login">login</a>
-    <a href="/auth/sign-up">signup</a>
+    <% if(!locals.user) {%>
+        <a href="/auth/login">login</a>
+        <a href="/auth/sign-up">signup</a>
+    <% } %>
+
     <% if (messages) {%>
         <% for(let i = 0; i < messages.length; i++) {%>
-            <% if(locals.user.is_member) {%>
-                <p>Author: <%= locals.user.fname %> <%= locals.user.lname %></p>
+            <% if(locals.user && locals.user.is_member) {%>
+                <p>Author: <%= messages[i].fname %> <%= messages[i].lname %></p>
+                <p><%= new Date(messages[i].created_at).toLocaleDateString() %></p>
             <% } %>
                 <p>Title: <%= messages[i].title %> Msg: <%= messages[i].message %></p>
         <% } %>
@@ -22,7 +26,9 @@
         <form action="/auth/logout" method="POST">
             <button type="submit">Logout</button>
         </form>
-        <a href="/membership">Become Member</a>
+        <% if(!locals.user.is_member) {%>
+            <a href="/membership">Become Member</a>
+        <% } %>
 
         <form action="/" method="POST">
             <label for="msgTitle">Title:</label>
